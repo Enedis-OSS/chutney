@@ -7,31 +7,15 @@
 
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import {
-    provideTranslateService,
-    provideMissingTranslationHandler,
-    DefaultMissingTranslationHandler
-} from '@ngx-translate/core';
-import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { configureCommonTestingModule } from './testing/translate-testing.module';
 
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.resetTestingModule();
-    TestBed.configureTestingModule({
+    configureCommonTestingModule({
       imports: [
         AppComponent
-      ],
-      providers: [
-        provideTranslateService({
-            loader: provideTranslateHttpLoader({
-                                    prefix: './i18n/',
-                                    suffix: '.json'
-                                }),
-                                missingTranslationHandler: provideMissingTranslationHandler(
-                                    DefaultMissingTranslationHandler
-                                )
-        })
-    ]
+      ]
     }).compileComponents();
   }));
   it('should create the app', () => {
