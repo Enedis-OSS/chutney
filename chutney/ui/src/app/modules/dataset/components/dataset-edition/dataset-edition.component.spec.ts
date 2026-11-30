@@ -23,6 +23,7 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { RouterModule } from '@angular/router';
 import { FormsDataGridComponent } from '@shared/components/dataset/forms-data-grid/forms-data-grid.component';
 import { FormsKeyValueComponent } from '@shared/components/dataset/forms-key-value/forms-key-value.component';
+import { configureCommonTestingModule } from '../../../../testing/translate-testing.module';
 
 describe('DatasetEditionComponent', () => {
 
@@ -34,7 +35,7 @@ describe('DatasetEditionComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.resetTestingModule();
-        TestBed.configureTestingModule({
+        configureCommonTestingModule({
     imports: [
         RouterModule.forRoot([]),
         MoleculesModule,

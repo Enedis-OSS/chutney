@@ -17,6 +17,7 @@ import { EventEmitter, Injectable, NgModule, Pipe, PipeTransform } from '@angula
 import { Observable, of } from 'rxjs';
 
 import {TRANSLATIONS_EN} from '../../assets/i18n/i18n.spec';
+import { TestBed, TestModuleMetadata } from '@angular/core/testing';
 
 export class FakeLoader implements TranslateLoader {
     getTranslation(lang: string): Observable<any> {
@@ -75,4 +76,28 @@ function fromKey(key: string): string {
 })
 export class TranslateTestingModule {
 
+}
+
+export function configureCommonTestingModule(config: TestModuleMetadata = {}) {
+    return TestBed.configureTestingModule({
+        ...config,
+        declarations: [
+            ...(config.declarations ?? []),
+            TranslatePipeMock
+        ],
+        providers: [
+            ...(config.providers ?? []),
+            { provide: TranslateService, useClass: TranslateServiceStub },
+            { provide: TranslatePipe, useClass: TranslatePipeMock },
+            provideTranslateService({
+                loader: provideTranslateHttpLoader({
+                    prefix: './i18n/',
+                    suffix: '.json'
+                }),
+                missingTranslationHandler: provideMissingTranslationHandler(
+                    DefaultMissingTranslationHandler
+                )
+            })
+        ]
+    });
 }

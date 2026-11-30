@@ -18,7 +18,7 @@ describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [
         AppComponent
       ],
       providers: [

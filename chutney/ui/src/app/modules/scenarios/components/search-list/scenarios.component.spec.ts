@@ -28,6 +28,7 @@ import { DROPDOWN_SETTINGS, DropdownSettings } from '@core/model/dropdown-settin
 import { OAuthService } from "angular-oauth2-oidc";
 import { AlertService } from '@shared';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { configureCommonTestingModule } from '../../../../testing/translate-testing.module';
 
 function getScenarios(html: HTMLElement) {
     return html.querySelectorAll('.scenario-title');
@@ -62,7 +63,7 @@ describe('ScenariosComponent', () => {
         jiraPluginService.findScenarios.and.returnValue(EMPTY);
         jiraPluginService.findCampaigns.and.returnValue(EMPTY);
         activatedRouteStub = new ActivatedRouteStub();
-        TestBed.configureTestingModule({
+        configureCommonTestingModule({
     schemas: [NO_ERRORS_SCHEMA],
     imports: [RouterModule.forRoot([]),
         MoleculesModule,

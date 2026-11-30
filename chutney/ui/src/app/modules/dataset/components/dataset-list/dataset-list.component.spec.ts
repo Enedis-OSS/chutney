@@ -24,6 +24,7 @@ import { RouterModule } from '@angular/router';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { AlertService } from '@shared';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { configureCommonTestingModule } from '../../../../testing/translate-testing.module';
 
 describe('DatasetListComponent', () => {
 
@@ -36,7 +37,7 @@ describe('DatasetListComponent', () => {
    beforeEach(waitForAsync(() => {
     TestBed.resetTestingModule();
 
-    TestBed.configureTestingModule({
+    configureCommonTestingModule({
     imports: [RouterModule.forRoot([]),
         MoleculesModule,
         SharedModule,
