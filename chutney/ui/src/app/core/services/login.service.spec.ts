@@ -8,7 +8,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { MissingTranslationHandler, provideMissingTranslationHandler, provideTranslateService, TranslateLoader, TranslateService } from '@ngx-translate/core';
+import { provideMissingTranslationHandler, provideTranslateService, TranslateLoader, TranslateService } from '@ngx-translate/core';
 
 import { DefaultMissingTranslationHandler, loadTranslations } from '@core/initializer/app.translate.factory';
 import { LoginService } from './login.service';
@@ -18,7 +18,6 @@ import { firstValueFrom, of } from 'rxjs';
 
 import {TRANSLATIONS_FR} from '../../../assets/i18n/i18n.spec';
 import {TRANSLATIONS_EN} from '../../../assets/i18n/i18n.spec';
-import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
 describe('LoginService', () => {
 
