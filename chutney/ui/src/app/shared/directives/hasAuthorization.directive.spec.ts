@@ -138,7 +138,8 @@ class TestInject {
 
 @Component({
     template: `<span *hasAuthorization="authorizations()" #spanView>wtf</span>`,
-    changeDetection: ChangeDetectionStrategy.Eager
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [HasAuthorizationDirective]
 })
 class HasAuthorizationsHostComponent {
     @ViewChild('spanView') spanView: any;
