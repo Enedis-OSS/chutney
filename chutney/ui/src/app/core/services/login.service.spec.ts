@@ -21,6 +21,12 @@ import {TRANSLATIONS_FR} from '../../../assets/i18n/i18n.spec';
 import {TRANSLATIONS_EN} from '../../../assets/i18n/i18n.spec';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
+import { of } from 'rxjs';
+
+const mockTranslateLoader: TranslateLoader = {
+    getTranslation: () => of(TRANSLATIONS_EN)
+};
+
 describe('LoginService', () => {
 
     const routerStub = {
@@ -55,14 +61,14 @@ describe('LoginService', () => {
                 {provide: SsoService, useValue: ssoServiceStub},
                 provideHttpClient(),
                 provideTranslateService({
-                            loader: provideTranslateHttpLoader({
-                                                    prefix: './i18n/',
-                                                    suffix: '.json'
-                                                }),
-                                                missingTranslationHandler: provideMissingTranslationHandler(
-                                                    DefaultMissingTranslationHandler
-                                                )
-                        })
+                            loader: {
+                                provide: TranslateLoader,
+                                useValue: mockTranslateLoader
+                            },
+                            missingTranslationHandler: provideMissingTranslationHandler(
+                                DefaultMissingTranslationHandler
+                            )
+                })
             ]
         });
         // bootstrap the translations the way the app initializer does, before the service is created

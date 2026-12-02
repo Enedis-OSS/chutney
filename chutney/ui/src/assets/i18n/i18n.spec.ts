@@ -18,13 +18,19 @@ const TRANSLATIONS = [
 export const TRANSLATIONS_EN = {
     login: {
         expired: 'Your session has expired',
-        unauthorized: 'Unauthorized'
+        unauthorized: 'Unauthorized',
+        "sso": {
+            "userNotFound": "User not found"
+        }
     }
 };
 export const TRANSLATIONS_FR = {
     login: {
         expired: 'Votre session a expiré',
-        unauthorized: 'Non autorisé'
+        unauthorized: 'Non autorisé',
+        "sso": {
+            "userNotFound": "Utilisateur inconnu"
+        }
     }
 };
 
