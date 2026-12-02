@@ -11,21 +11,14 @@ import { Router } from '@angular/router';
 import { MissingTranslationHandler, provideMissingTranslationHandler, provideTranslateService, TranslateLoader, TranslateService } from '@ngx-translate/core';
 
 import { DefaultMissingTranslationHandler, loadTranslations } from '@core/initializer/app.translate.factory';
-import { FakeLoader } from '../../testing/translate-testing.module';
 import { LoginService } from './login.service';
 import { SsoService } from './sso.service';
 
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 
 import {TRANSLATIONS_FR} from '../../../assets/i18n/i18n.spec';
 import {TRANSLATIONS_EN} from '../../../assets/i18n/i18n.spec';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
-
-import { of } from 'rxjs';
-
-const mockTranslateLoader: TranslateLoader = {
-    getTranslation: () => of(TRANSLATIONS_EN)
-};
 
 describe('LoginService', () => {
 
@@ -51,6 +44,10 @@ describe('LoginService', () => {
         authorizations: []
     });
 
+    const mockTranslateLoader: TranslateLoader = {
+        getTranslation: (lang: string) => of(lang === 'fr' ? TRANSLATIONS_FR : TRANSLATIONS_EN)
+    };
+
     beforeEach(async () => {
         localStorage.clear();
         TestBed.resetTestingModule();
@@ -73,6 +70,7 @@ describe('LoginService', () => {
         });
         // bootstrap the translations the way the app initializer does, before the service is created
         await loadTranslations(TestBed.inject(TranslateService));
+        await firstValueFrom(TestBed.inject(TranslateService).use('en'));
     });
 
     afterEach(() => localStorage.clear());
