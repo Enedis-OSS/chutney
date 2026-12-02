@@ -72,6 +72,7 @@ describe('loadTranslations', () => {
 
     it('should settle only once the translations are loaded', async () => {
         const translateService = TestBed.inject(TranslateService);
+        const lang = detectTranslationLang();
 
         let settled = false;
         const loadPromise = loadTranslations(translateService).then(() => settled = true);
@@ -83,6 +84,13 @@ describe('loadTranslations', () => {
         expect(translateService.instant('login.expired')).toBe('login.expired*');
 
         ControllableLoader.serve(TRANSLATIONS_EN);
+        await Promise.resolve();
+
+        if (lang !== DEFAULT_TRANSLATION_LANG) {
+            expect(ControllableLoader.requested).toEqual([
+                DEFAULT_TRANSLATION_LANG, lang]);
+            ControllableLoader.serve(TRANSLATIONS_EN);
+        }
         await loadPromise;
 
         expect(settled).toBeTrue();
