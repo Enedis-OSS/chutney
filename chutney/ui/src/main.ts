@@ -19,7 +19,6 @@ import { ThemeService } from '@core/theme/theme.service';
 import { provideHttpClient, withXhr, withInterceptorsFromDi, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { OAuthModule } from 'angular-oauth2-oidc';
@@ -39,7 +38,7 @@ if (environment.production) {
 bootstrapApplication(AppComponent, {
     providers: [
         importProvidersFrom(
-        BrowserModule, BrowserAnimationsModule, CommonModule,
+        BrowserModule, BrowserAnimationsModule,
         FormsModule, ModalModule, NgbModule,
         OAuthModule.forRoot()),
         provideRouter(
