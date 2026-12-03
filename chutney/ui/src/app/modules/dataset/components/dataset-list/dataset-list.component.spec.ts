@@ -18,7 +18,6 @@ import { DatasetListComponent } from './dataset-list.component';
 import { DataSetService } from '@core/services';
 import { of, Subject } from 'rxjs';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { DROPDOWN_SETTINGS, DropdownSettings } from '@core/model/dropdown-settings';
 import { RouterModule } from '@angular/router';
 import { OAuthService } from 'angular-oauth2-oidc';
@@ -43,7 +42,6 @@ describe('DatasetListComponent', () => {
         SharedModule,
         MomentModule,
         NgbModule,
-        NgMultiSelectDropDownModule.forRoot(),
         FormsModule,
         ReactiveFormsModule,
         DatasetListComponent],

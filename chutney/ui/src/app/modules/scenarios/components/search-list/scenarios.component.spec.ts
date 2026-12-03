@@ -23,7 +23,6 @@ import { JiraPluginConfigurationService } from '@core/services/jira-plugin-confi
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { ActivatedRouteStub } from '../../../../testing/activated-route-stub';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { DROPDOWN_SETTINGS, DropdownSettings } from '@core/model/dropdown-settings';
 import { OAuthService } from "angular-oauth2-oidc";
 import { AlertService } from '@shared';
@@ -70,7 +69,6 @@ describe('ScenariosComponent', () => {
         SharedModule,
         MomentModule,
         NgbModule,
-        NgMultiSelectDropDownModule.forRoot(),
         ScenariosComponent],
     providers: [
         NgbPopoverConfig,
