@@ -27,7 +27,7 @@ import { SharedModule } from '@shared/shared.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { AppComponent } from './app/app.component';
 import { provideRouter, withHashLocation } from '@angular/router';
-import { appRoutes } from './app/app-routing.module';
+import { appRoutes } from './app/app.routes';
 
 if (environment.production) {
   enableProdMode();
