@@ -20,13 +20,14 @@ import { provideHttpClient, withXhr, withInterceptorsFromDi } from '@angular/com
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonModule } from '@angular/common';
-import { AppRoutingModule } from './app/app-routing.module';
 import { CoreModule } from '@core/core.module';
 import { FormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { SharedModule } from '@shared/shared.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { AppComponent } from './app/app.component';
+import { provideRouter, withHashLocation } from '@angular/router';
+import { appRoutes } from './app/app-routing.module';
 
 if (environment.production) {
   enableProdMode();
@@ -35,9 +36,13 @@ if (environment.production) {
 bootstrapApplication(AppComponent, {
     providers: [
         importProvidersFrom(
-        BrowserModule, BrowserAnimationsModule, CommonModule, AppRoutingModule, CoreModule,
+        BrowserModule, BrowserAnimationsModule, CommonModule, CoreModule,
         FormsModule, ModalModule, NgbModule,
         SharedModule, OAuthModule.forRoot()),
+        provideRouter(
+            appRoutes,
+            withHashLocation()
+        ),
         provideTranslateService({
             loader: provideTranslateHttpLoader({
                 prefix: 'assets/i18n/',
