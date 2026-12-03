@@ -10,8 +10,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ScenariosComponent } from './scenarios.component';
 import { SharedModule } from '@shared/shared.module';
 
-import { MoleculesModule } from '../../../../molecules/molecules.module';
-
 import { MomentModule } from 'ngx-moment';
 import { NgbModule, NgbPopoverConfig } from '@ng-bootstrap/ng-bootstrap';
 import { EMPTY, of, Subject } from 'rxjs';
@@ -65,7 +63,6 @@ describe('ScenariosComponent', () => {
         configureCommonTestingModule({
     schemas: [NO_ERRORS_SCHEMA],
     imports: [RouterModule.forRoot([]),
-        MoleculesModule,
         SharedModule,
         MomentModule,
         NgbModule,
