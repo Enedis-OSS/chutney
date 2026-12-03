@@ -33,6 +33,9 @@ import { TranslatePipe } from '@ngx-translate/core';
         ErrorPanelComponent,
         ChutneyEditorComponent,
         TranslatePipe
+    ],
+    providers: [
+        HjsonParserService
     ]
 })
 export class RawEditionComponent

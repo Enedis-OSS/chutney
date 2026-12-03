@@ -6,7 +6,6 @@
  */
 
 import { APP_INITIALIZER, NgModule } from '@angular/core';
-import { SharedModule } from '@shared/shared.module';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
@@ -24,7 +23,6 @@ import { TranslateService } from '@ngx-translate/core';
     imports: [CommonModule,
         FormsModule,
         RouterModule,
-        SharedModule,
         LoginComponent,
         ParentComponent],
      providers: [

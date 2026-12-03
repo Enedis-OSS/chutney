@@ -23,7 +23,6 @@ import { CommonModule } from '@angular/common';
 import { CoreModule } from '@core/core.module';
 import { FormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { SharedModule } from '@shared/shared.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { AppComponent } from './app/app.component';
 import { provideRouter, withHashLocation } from '@angular/router';
@@ -38,7 +37,7 @@ bootstrapApplication(AppComponent, {
         importProvidersFrom(
         BrowserModule, BrowserAnimationsModule, CommonModule, CoreModule,
         FormsModule, ModalModule, NgbModule,
-        SharedModule, OAuthModule.forRoot()),
+        OAuthModule.forRoot()),
         provideRouter(
             appRoutes,
             withHashLocation()
