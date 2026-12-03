@@ -7,7 +7,7 @@
 
 import '@angular/localize/init';
 import { enableProdMode, APP_INITIALIZER, provideZoneChangeDetection, importProvidersFrom } from '@angular/core';
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
+import { bootstrapApplication } from '@angular/platform-browser';
 
 import { environment } from '@env/environment';
 import { provideTranslateService, provideMissingTranslationHandler, TranslateService } from '@ngx-translate/core';
@@ -38,7 +38,7 @@ if (environment.production) {
 bootstrapApplication(AppComponent, {
     providers: [
         importProvidersFrom(
-        BrowserModule, BrowserAnimationsModule,
+        BrowserAnimationsModule,
         FormsModule, ModalModule, NgbModule,
         OAuthModule.forRoot()),
         provideRouter(
