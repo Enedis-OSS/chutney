@@ -15,6 +15,7 @@ import { NgIf } from '@angular/common';
 import { ExecutionSearchListComponent } from './resultExecutionSearchList/execution-search-list.component';
 import { ScenarioExecutionComponent } from '@shared/components/scenario-execution/execution.component';
 import { TranslatePipe } from '@ngx-translate/core';
+import { DateFormatPipe } from 'ngx-moment';
 
 @Component({
     selector: 'chutney-database-admin',
@@ -26,6 +27,9 @@ import { TranslatePipe } from '@ngx-translate/core';
         ExecutionSearchListComponent,
         ScenarioExecutionComponent,
         TranslatePipe
+    ],
+    providers: [
+        DateFormatPipe
     ]
 })
 export class ExecutionSearchComponent implements OnDestroy {

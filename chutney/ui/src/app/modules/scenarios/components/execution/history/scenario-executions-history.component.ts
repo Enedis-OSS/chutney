@@ -20,7 +20,7 @@ import { ScenarioCampaignsComponent } from '../../sub/scenario-campaigns/scenari
 import { NgbNav, NgbNavItem, NgbNavItemRole, NgbNavLink, NgbNavLinkBase, NgbNavContent, NgbNavOutlet } from '@ng-bootstrap/ng-bootstrap/nav';
 import { ScenarioExecutionsComponent } from './list/scenario-executions.component';
 import { ScenarioExecutionComponent } from '@shared/components/scenario-execution/execution.component';
-import { MomentModule } from 'ngx-moment';
+import { DateFormatPipe, MomentModule } from 'ngx-moment';
 import { LinkifyPipe } from '@shared/pipes';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -43,6 +43,9 @@ import { TranslatePipe } from '@ngx-translate/core';
         MomentModule,
         LinkifyPipe,
         TranslatePipe
+    ],
+    providers: [
+        DateFormatPipe
     ]
 })
 export class ScenarioExecutionsHistoryComponent implements OnInit, OnDestroy {
