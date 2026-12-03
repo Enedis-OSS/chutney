@@ -21,7 +21,7 @@ import { NgbNav, NgbNavItem, NgbNavItemRole, NgbNavLink, NgbNavLinkBase, NgbNavC
 import { CampaignExecutionsComponent } from './list/campaign-executions.component';
 import { CampaignExecutionComponent } from '../detail/campaign-execution.component';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MomentModule } from 'ngx-moment';
+import { DateFormatPipe, MomentModule } from 'ngx-moment';
 
 @Component({
     selector: 'chutney-campaign-executions-history',
@@ -40,6 +40,9 @@ import { MomentModule } from 'ngx-moment';
         NgbNavOutlet,
         TranslatePipe,
         MomentModule
+     ],
+     providers: [
+        DateFormatPipe
      ]
 })
 export class CampaignExecutionsHistoryComponent implements OnInit, OnDestroy {
