@@ -6,10 +6,6 @@
  */
 
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
-import { SharedModule } from '@shared/shared.module';
-
-import { MoleculesModule } from '../../../../molecules/molecules.module';
 
 import { MomentModule } from 'ngx-moment';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -20,10 +16,10 @@ import { of } from 'rxjs';
 import { DatasetListComponent } from '@modules/dataset/components/dataset-list/dataset-list.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FeatureService } from '@core/feature/feature.service';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { RouterModule } from '@angular/router';
 import { FormsDataGridComponent } from '@shared/components/dataset/forms-data-grid/forms-data-grid.component';
 import { FormsKeyValueComponent } from '@shared/components/dataset/forms-key-value/forms-key-value.component';
+import { configureCommonTestingModule } from '../../../../testing/translate-testing.module';
 
 describe('DatasetEditionComponent', () => {
 
@@ -35,29 +31,23 @@ describe('DatasetEditionComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.resetTestingModule();
-        TestBed.configureTestingModule({
-            imports: [
-                RouterModule.forRoot([]),
-                TranslateModule.forRoot(),
-                MoleculesModule,
-                SharedModule,
-                MomentModule,
-                NgbModule,
-                NgMultiSelectDropDownModule.forRoot(), // todo remove
-                FormsModule,
-                ReactiveFormsModule
-            ],
-            declarations: [
-                DatasetListComponent,
-                DatasetEditionComponent,
-                FormsKeyValueComponent,
-                FormsDataGridComponent
-            ],
-            providers: [
-                {provide: DataSetService, useValue: dataSetService},
-                {provide: FeatureService, useValue: featureService}
-            ]
-        }).compileComponents();
+        configureCommonTestingModule({
+    imports: [
+        RouterModule.forRoot([]),
+        MomentModule,
+        NgbModule,
+        FormsModule,
+        ReactiveFormsModule,
+        DatasetListComponent,
+        DatasetEditionComponent,
+        FormsKeyValueComponent,
+        FormsDataGridComponent
+    ],
+    providers: [
+        { provide: DataSetService, useValue: dataSetService },
+        { provide: FeatureService, useValue: featureService }
+    ]
+}).compileComponents();
     }));
 
     it('should create the component DatasetEditionComponent', () => {

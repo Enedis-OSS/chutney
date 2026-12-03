@@ -6,19 +6,68 @@
  */
 
 import '@angular/localize/init';
-import { enableProdMode } from '@angular/core';
-import { registerLocaleData } from '@angular/common';
-import localeFr from '@angular/common/locales/fr';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { enableProdMode, APP_INITIALIZER, provideZoneChangeDetection, importProvidersFrom } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
 
-import { ChutneyAppModule } from './app/app.module';
 import { environment } from '@env/environment';
-
-registerLocaleData(localeFr);
+import { provideTranslateService, provideMissingTranslationHandler, TranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { DefaultMissingTranslationHandler } from '@core/initializer/app.translate.factory';
+import { BsModalService, ModalModule } from 'ngx-bootstrap/modal';
+import { themeInitializer } from '@core/initializer/theme.initializer';
+import { ThemeService } from '@core/theme/theme.service';
+import { provideHttpClient, withXhr, withInterceptorsFromDi, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { FormsModule } from '@angular/forms';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { OAuthModule } from 'angular-oauth2-oidc';
+import { AppComponent } from './app/app.component';
+import { provideRouter, withHashLocation } from '@angular/router';
+import { appRoutes } from './app/app.routes';
+import { authAppInitializerFactory } from '@core/services/auth.app.initializer.factory';
+import { SsoService } from '@core/services/sso.service';
+import { DROPDOWN_SETTINGS, DropdownSettings } from '@core/model/dropdown-settings';
+import { OAuth2ContentTypeInterceptor } from '@core/services/oauth2-content-type-interceptor.service';
+import { AuthInterceptor, TokenInterceptor } from '@core/services/auth.interceptor';
 
 if (environment.production) {
   enableProdMode();
 }
 
-platformBrowserDynamic().bootstrapModule(ChutneyAppModule)
+bootstrapApplication(AppComponent, {
+    providers: [
+        importProvidersFrom(
+        BrowserAnimationsModule,
+        FormsModule, ModalModule, NgbModule,
+        OAuthModule.forRoot()),
+        provideRouter(
+            appRoutes,
+            withHashLocation()
+        ),
+        provideTranslateService({
+            loader: provideTranslateHttpLoader({
+                prefix: 'assets/i18n/',
+                suffix: '.json'
+            }),
+            missingTranslationHandler: provideMissingTranslationHandler(DefaultMissingTranslationHandler)
+        }),
+        BsModalService,
+        {
+            provide: APP_INITIALIZER,
+            useFactory: themeInitializer,
+            deps: [ThemeService],
+            multi: true
+        },
+        { provide: APP_INITIALIZER, useFactory: authAppInitializerFactory, deps: [TranslateService, SsoService], multi: true },
+        { provide: DROPDOWN_SETTINGS, useClass: DropdownSettings },
+        { provide: HTTP_INTERCEPTORS, useClass: OAuth2ContentTypeInterceptor, multi: true },
+        { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+        { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true },
+
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+        provideZoneChangeDetection(),
+        provideAnimationsAsync()
+    ]
+})
   .catch(err => console.error(err));
