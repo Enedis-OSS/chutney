@@ -6,7 +6,6 @@
  */
 
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { SharedModule } from '@shared/shared.module';
 
 import { MomentModule } from 'ngx-moment';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -35,7 +34,6 @@ describe('DatasetEditionComponent', () => {
         configureCommonTestingModule({
     imports: [
         RouterModule.forRoot([]),
-        SharedModule,
         MomentModule,
         NgbModule,
         FormsModule,

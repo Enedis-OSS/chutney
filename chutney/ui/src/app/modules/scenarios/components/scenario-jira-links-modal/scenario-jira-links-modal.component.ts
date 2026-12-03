@@ -13,7 +13,6 @@ import { JiraPluginService } from '@core/services';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
-import { SharedModule } from '@shared/shared.module';
 
 
 @Component({
@@ -24,8 +23,7 @@ import { SharedModule } from '@shared/shared.module';
     standalone: true,
     imports: [
         TranslatePipe,
-        ReactiveFormsModule,
-        SharedModule
+        ReactiveFormsModule
     ]
 })
 export class ScenarioJiraLinksModalComponent implements OnInit, OnDestroy {

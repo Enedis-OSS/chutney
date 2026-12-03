@@ -8,7 +8,6 @@
 import { TestBed, waitForAsync, fakeAsync, tick } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ScenariosComponent } from './scenarios.component';
-import { SharedModule } from '@shared/shared.module';
 
 import { MomentModule } from 'ngx-moment';
 import { NgbModule, NgbPopoverConfig } from '@ng-bootstrap/ng-bootstrap';
@@ -26,6 +25,7 @@ import { OAuthService } from "angular-oauth2-oidc";
 import { AlertService } from '@shared';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { configureCommonTestingModule } from '../../../../testing/translate-testing.module';
+import { StateService } from '@shared/state/state.service';
 
 function getScenarios(html: HTMLElement) {
     return html.querySelectorAll('.scenario-title');
@@ -51,6 +51,7 @@ describe('ScenariosComponent', () => {
         const alertService = jasmine.createSpyObj('AlertService', ['error']);
         const jiraPluginService = jasmine.createSpyObj('JiraPluginService', ['findScenarios', 'findCampaigns']);
         const jiraPluginConfigurationService = jasmine.createSpyObj('JiraPluginConfigurationService', ['getUrl']);
+        const stateService = jasmine.createSpyObj('StateService', ['getTags'], ['changeTags']);
         const mockScenarioIndex = [new ScenarioIndex('1', 'title1', 'description', 'source', new Date(), new Date(), 1, 'guest', [], []),
                                    new ScenarioIndex('2', 'title2', 'description', 'source', new Date(), new Date(), 1, 'guest', [], []),
                                    new ScenarioIndex('3', 'another scenario', 'description', 'source', new Date(), new Date(), 1, 'guest', [], [])];
@@ -63,7 +64,6 @@ describe('ScenariosComponent', () => {
         configureCommonTestingModule({
     schemas: [NO_ERRORS_SCHEMA],
     imports: [RouterModule.forRoot([]),
-        SharedModule,
         MomentModule,
         NgbModule,
         ScenariosComponent],
@@ -74,6 +74,7 @@ describe('ScenariosComponent', () => {
         { provide: AlertService, useValue: alertService },
         { provide: JiraPluginService, useValue: jiraPluginService },
         { provide: JiraPluginConfigurationService, useValue: jiraPluginConfigurationService },
+        { provide: StateService, useValue: stateService },
         { provide: ActivatedRoute, useValue: activatedRouteStub },
         { provide: DROPDOWN_SETTINGS, useClass: DropdownSettings },
         provideHttpClient(withXhr(), withInterceptorsFromDi()),
