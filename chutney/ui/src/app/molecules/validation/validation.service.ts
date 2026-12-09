@@ -9,7 +9,9 @@ import { Injectable } from '@angular/core';
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class ValidationService {
 
     private urlRegex = new RegExp('^[a-z][a-z0-9\+-\.]*:\/\/[^:]+(:[0-9]+)?.*$');

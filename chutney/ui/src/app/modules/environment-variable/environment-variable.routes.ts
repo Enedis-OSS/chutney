@@ -9,7 +9,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { EnvironmentsVariablesComponent } from '@modules/environment-variable/list/environments-variables.component';
 
-const routes: Routes = [
+export const routes: Routes = [
     {
         path: '',
         component: EnvironmentsVariablesComponent,

@@ -7,18 +7,15 @@
 
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { configureCommonTestingModule } from './testing/translate-testing.module';
 
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.resetTestingModule();
-    TestBed.configureTestingModule({
+    configureCommonTestingModule({
       imports: [
-        TranslateModule.forRoot()
-      ],
-      declarations: [
         AppComponent
-      ],
+      ]
     }).compileComponents();
   }));
   it('should create the app', () => {

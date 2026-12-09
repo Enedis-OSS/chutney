@@ -8,7 +8,9 @@
 import { Injectable } from '@angular/core';
 import { ChutneyState } from '@model';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class StateService {
 
     private static localStorageKey = 'CHUTNEY_STATE';
