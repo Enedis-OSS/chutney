@@ -15,14 +15,12 @@ import jakarta.xml.bind.Marshaller;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamException;
-import javax.xml.stream.XMLStreamWriter;
 
 /**
  * Surefire reports consists of a ZIP archive containing a folder by campaign.<br>
@@ -31,6 +29,8 @@ import javax.xml.stream.XMLStreamWriter;
 public class SurefireCampaignExecutionReportBuilder {
 
     private final SurefireScenarioExecutionReportBuilder surefireScenarioExecutionReportBuilder;
+
+    private static final JAXBContext JAXB_CONTEXT = createJaxbContext();
 
     public SurefireCampaignExecutionReportBuilder(SurefireScenarioExecutionReportBuilder surefireScenarioExecutionReportBuilder) {
         this.surefireScenarioExecutionReportBuilder = surefireScenarioExecutionReportBuilder;
@@ -72,14 +72,13 @@ public class SurefireCampaignExecutionReportBuilder {
 
     private byte[] zipEntry(Testsuite testsuite) {
         try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            XMLStreamWriter writer = XMLOutputFactory.newFactory().createXMLStreamWriter(output);
-            JAXBContext jc = JAXBContext.newInstance(Testsuite.class);
-            Marshaller m = jc.createMarshaller();
-            m.marshal(testsuite, writer);
+            Marshaller marshaller = JAXB_CONTEXT.createMarshaller();
+            marshaller.setProperty(Marshaller.JAXB_ENCODING, StandardCharsets.UTF_8.name());
+            marshaller.marshal(testsuite, output);
             return output.toByteArray();
         } catch (IOException e) {
             throw new UncheckedIOException(e.getMessage(), e);
-        } catch (XMLStreamException | JAXBException e) {
+        } catch (JAXBException e) {
             throw new RuntimeException(e.getMessage(), e);
         }
     }
@@ -93,5 +92,12 @@ public class SurefireCampaignExecutionReportBuilder {
             .stream()
             .map(surefireScenarioExecutionReportBuilder::create)
             .collect(Collectors.toSet());
+    }
+    private static JAXBContext createJaxbContext() {
+        try {
+            return JAXBContext.newInstance(Testsuite.class);
+        } catch (JAXBException e) {
+            throw new ExceptionInInitializerError(e);
+        }
     }
 }

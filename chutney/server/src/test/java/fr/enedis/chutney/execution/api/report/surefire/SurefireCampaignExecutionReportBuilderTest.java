@@ -27,6 +27,7 @@ import fr.enedis.chutney.server.core.domain.scenario.campaign.ScenarioExecutionC
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.StringReader;
 import java.io.UncheckedIOException;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -37,8 +38,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import org.assertj.core.util.Lists;
 import org.junit.jupiter.api.Test;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.xml.sax.InputSource;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -132,7 +138,7 @@ public class SurefireCampaignExecutionReportBuilderTest {
             assertThat(files).hasSize(4).containsKeys("test Campaign Title/123_test ♥ Scenario Title ok_datasetName.xml", "test Campaign Title/123_test Scenario Title ko.xml", "test Campaign Title 2/123_test Scenario Title ko.xml", "test Campaign Title 2/123_test ♥ Scenario Title ok_datasetName.xml");
 
             // assert That XML have been serialized:
-            assertThat(files.values()).allSatisfy(s -> assertThat(s).startsWith("<?xml version='1.0' encoding='UTF-8'?><testsuite"));
+            assertThat(files.values()).allSatisfy(this::assertValidSurefireXml);
         }
     }
 
@@ -168,5 +174,27 @@ public class SurefireCampaignExecutionReportBuilderTest {
             "strategy",
             Maps.newHashMap(),
             Maps.newHashMap());
+    }
+
+    private  void assertValidSurefireXml(String xml) {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setNamespaceAware(true);
+
+            DocumentBuilder builder = factory.newDocumentBuilder();
+
+            Document document = builder.parse(
+                new InputSource(new StringReader(xml))
+            );
+
+            Element root = document.getDocumentElement();
+
+            assertThat(root.getTagName()).isEqualTo("testsuite");
+            assertThat(root.getAttribute("name")).isNotBlank();
+            assertThat(root.getAttribute("tests")).isNotBlank();
+
+        } catch (Exception e) {
+            throw new AssertionError("Invalid Surefire XML report", e);
+        }
     }
 }
