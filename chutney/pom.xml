@@ -50,7 +50,7 @@
         <springboot.version>4.1.2</springboot.version>
         <guava.version>33.7.1-jre</guava.version> <!-- Divergence on dependencies checker-qual and error_prone_annotations --> <!-- Test on https://github.com/FasterXML/jackson-datatypes-collections/tree/2.14/guava -->
 
-        <mapstruct.version>1.6.2</mapstruct.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
         <immutables.version>2.12.3</immutables.version>
         <commonstext.version>1.15.0</commonstext.version>
         <commonsio.version>2.22.0</commonsio.version>
