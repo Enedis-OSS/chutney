@@ -15,7 +15,6 @@ import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
 import fr.enedis.chutney.action.spi.injectable.Target;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.security.GeneralSecurityException;
 import java.util.Optional;
 import java.util.concurrent.TimeoutException;
@@ -51,7 +50,7 @@ public class ConnectionFactoryFactory {
         if (singleHost.isPresent() && amqpAddresses.isEmpty()) {
             try {
                 connectionFactory.setUri(target.uri());
-            } catch (URISyntaxException | GeneralSecurityException e) {
+            } catch (GeneralSecurityException e) {
                 throw new IllegalArgumentException(e.getMessage(), e);
             }
             return connectionFactory.newConnection();

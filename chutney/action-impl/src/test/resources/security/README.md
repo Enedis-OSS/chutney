@@ -5,33 +5,47 @@
   ~
   -->
 
-# Client key stores for mutual TLS tests
+# Test security certificates and keys
 
-Self-signed client certificates (extended key usage `clientAuth`), valid 20 years from November 2026.
-Used by `AmqpSslTest`.
+Security fixtures shared by integration tests. The certificates are intended for testing only, not production use.
 
-| File                     | Type | Store password | Key alias | Key password |
-|:-------------------------|:-----|:---------------|:----------|:-------------|
-| `client.jks`             | JKS  | `client`       | `client`  | `client`     |
-| `client-with-keypwd.jks` | JKS  | `client`       | `client`  | `key_pwd`    |
+## Files
 
-`client.jks` is also the trust store of the test broker. It holds both client certificates as trusted entries,
-under the aliases `client-cert` and `client-with-keypwd-cert`.
+| File                                   | Description                                                                                                          | Store password | Alias                      | Key password |
+|----------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------|----------------------------|--------------|
+| `server.jks`                           | JKS server private key and Root CA → Intermediate CA → server certificate chain; SAN `DNS:localhost`, `IP:127.0.0.1` | `server`       | `server`                   | `server`     |
+| `keystore-with-keypwd.jks`             | JKS server key with a separate key password                                                                          | `server`       | `server`                   | `key_pwd`    |
+| `client.jks`                           | JKS client identity and trusted client certificates                                                                  | `client`       | `client`                   | `client`     |
+| `client-with-keypwd.jks`               | JKS client identity with a separate key password                                                                     | `client`       | `client`                   | `key_pwd`    |
+| `truststore.jks`                       | JKS truststore for the root and intermediate CAs                                                                     | `truststore`   | `rootca`, `intermediateca` | N/A          |
+| `truststore_empty_pass.jks`            | PKCS12 truststore fixture with an empty password (despite `.jks` suffix)                                             | empty          | N/A                        | N/A          |
+| `ca.pem`                               | Intermediate CA public certificate                                                                                   | N/A            | N/A                        | N/A          |
+| `server.pem`                           | Server public certificate                                                                                            | N/A            | N/A                        | N/A          |
+| `client_rsa.key`, `client_rsa.pub`     | RSA key pair for other security tests                                                                                | N/A            | N/A                        | N/A          |
+| `client_ecdsa.key`, `client_ecdsa.pub` | ECDSA key pair for other security tests                                                                              | N/A            | N/A                        | N/A          |
+| `authorized_keys`                      | Authorized public keys used by other tests                                                                           | N/A            | N/A                        | N/A          |
+| `cacerts`                              | Existing certificate trust material used by other tests                                                              | N/A            | N/A                        | N/A          |
 
-## Generation
+`client.jks` contains the client identity under `client` and trusted certificate entries under `client-cert` and `client-with-keypwd-cert` for mutual TLS tests.
 
-```shell
-keytool -genkeypair -alias client -keyalg RSA -keysize 2048 -validity 7300 \
-  -dname "CN=client, OU=CHUTNEY TEST, O=CHUTNEY TEST, L=Paris, ST=France, C=FR" \
-  -ext eku=clientAuth -storetype JKS -keystore client.jks -storepass client -keypass client
+## Regeneration
 
-keytool -genkeypair -alias client -keyalg RSA -keysize 2048 -validity 7300 \
-  -dname "CN=client with key password, OU=CHUTNEY TEST, O=CHUTNEY TEST, L=Paris, ST=France, C=FR" \
-  -ext eku=clientAuth -storetype JKS -keystore client-with-keypwd.jks -storepass client -keypass key_pwd
+Run from this directory on Linux or WSL:
 
-keytool -exportcert -alias client -keystore client.jks -storepass client -rfc -file client.pem
-keytool -importcert -noprompt -alias client-cert -file client.pem -keystore client.jks -storepass client
-
-keytool -exportcert -alias client -keystore client-with-keypwd.jks -storepass client -rfc -file client-with-keypwd.pem
-keytool -importcert -noprompt -alias client-with-keypwd-cert -file client-with-keypwd.pem -keystore client.jks -storepass client
+```bash
+bash ./generate-certs.sh
 ```
+
+The certificate generation script writes its output to the current directory and removes temporary signing keys, CSRs and conversion files. It replaces the generated certificates and truststores; back up or commit existing fixtures before running it.
+
+The generated CA certificates have new fingerprints, so dependent truststores must be regenerated together. Existing `authorized_keys`, `cacerts`, and standalone RSA/ECDSA keys are not regenerated by the certificate script.
+
+## Verification
+
+```bash
+keytool -list -v -keystore server.jks -alias server
+keytool -list -keystore truststore.jks -storepass truststore
+keytool -list -keystore client.jks -storepass client
+```
+
+The server certificate should have a three-certificate chain and a Subject Alternative Name containing `localhost` and `127.0.0.1`.

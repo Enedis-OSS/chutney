@@ -20,8 +20,10 @@ import fr.enedis.chutney.action.spi.ActionExecutionResult.Status;
 import fr.enedis.chutney.action.spi.injectable.Target;
 import fr.enedis.chutney.tools.SocketUtils;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Map;
 import org.apache.qpid.server.SystemLauncher;
 import org.junit.jupiter.api.AfterAll;
@@ -196,7 +198,13 @@ class AmqpSslTest {
     }
 
     private static String resourcePath(String resource) {
-        return AmqpSslTest.class.getResource(resource).getPath();
+        try {
+            return Paths.get(
+                AmqpSslTest.class.getResource(resource).toURI()
+            ).toString().replace('\\', '/');
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private static String qpidConfiguration() {
